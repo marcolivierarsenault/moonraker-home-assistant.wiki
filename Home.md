@@ -19,6 +19,22 @@ Here is how to do it:
 
 Send the log back to us
 
+## Go full debug Log
+We might need advance logs, if so:
+1. Change your home assistant configuration file. You have to open `configuration.yaml` and find the section about logger (if it exist, add the detail about moonraker, if it does not exist, create it. Make sure you set moonraker to `debug`
+```yaml
+# Example configuration.yaml entry
+logger:
+  default: info
+  logs:
+    custom_components.moonraker: debug
+```
+1. Restart Home Assistant.
+1. Let it run for 5-10 min
+1. Download logs. **Home Assistant** -> **Settings** -> **System** -> **Logs**
+1. At the bottom of the page **Download Full Logs**
+1. Send them to us
+
 
 ## Download the latest version of the code
 We might ask you to confirm or update your Moonraker version
