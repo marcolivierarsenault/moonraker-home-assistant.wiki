@@ -51,3 +51,15 @@ We might ask you to confirm or update your Moonraker version
 1. Click **Download**
 1. Restart **HACS** (`HA Main Menu` -> `Developer Tools` -> `Restart`)
 
+
+## Full reload of the integration
+After some update, you need to completely delete the moonraker integration and reload your devices.
+1. Open your Home Assistant
+1. Click **Settings**
+1. Click **HACS**
+1. Click **Integration**
+1. Select **Moonraker** integration
+1. Select **Delete** 
+1. Restart Home Assistant
+1. After Reload, go back to **Integration** and re add all your printers
+
