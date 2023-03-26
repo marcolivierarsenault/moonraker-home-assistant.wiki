@@ -29,6 +29,16 @@ Sensor that are all added on integration start
 |progress| Percent of the current GCode file printed|From Moonraker API (display_status, filament_used)|
 |Fan Speed| Percent of fan speed|From Moonraker API (fan, speed)|
 
+## History sensor
+History info, _if enabled in moonraker config_.
+
+|Sensor Name| Description | Definition |
+|---|---|---|
+|Totals jobs| Number of job ever ran. | From Moonraker API (job_totals, total_jobs)|
+|Totals Print Time| Cumulative print time | From Moonraker API (job_totals, total_print_time)|
+|Totals Filament Used| Cumulative Filament Used. | From Moonraker API (job_totals, total_filament_used)|
+|Longest Print| Time of the historical longest print.  | From Moonraker API (job_totals, longest_print)|
+
 ## Optional sensor
 
 * For every optional fan object available in ["heater_fan", "controller_fan"] we will create a sensor showing fan speed.
