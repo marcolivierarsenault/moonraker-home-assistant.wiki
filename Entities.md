@@ -1,10 +1,11 @@
-# Entities 
-
 Here is the list of all currently available entities in the integration. Most of them come directly from [Moonraker API](https://moonraker.readthedocs.io/en/latest/web_api/). 
 
-## Sensor
+# Sensor
 
 Most of the sensor objects comes straight from the API. It is available [here](https://moonraker.readthedocs.io/en/latest/printer_objects/)
+
+## Default sensor
+Sensor that are all added on integration start
 
 |Sensor Name| Description | Definition |
 |---|---|---|
@@ -15,60 +16,36 @@ Most of the sensor objects comes straight from the API. It is available [here](h
 |Current Display Message| Display Message, sent via `SET_DISPLAY_TEXT MSG=<message>` |From Moonraker API (display_status, message)|
 |Extruder Temperature| Extruder Temperature |From Moonraker API (extruder, temperature)|
 |Extruder Temperature Target| Extruder Temperature  Target|From Moonraker API (extruder, target)|
+|Extruder Power| Extruder current power consumption (in %). 100% = Max, 0% = close |From Moonraker API (extruder, power)|
 |Bed Temperature| Bed Temperature |From Moonraker API (heater_bed, temperature)|
 |Bed Temperature Target| Bed Temperature  Target|From Moonraker API (heater_bed, target)|
+|Bed Power| Bed current power consumption (in %). 100% = Max, 0% = close |From Moonraker API (heater_bed, power)|
 |Filename| Filename of the current print|From Moonraker API (print_stats, filename)|
-|print Projected Total Duration| Total predicted length of the print| Based on |
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
-|||
+|print Projected Total Duration| Total predicted length of the print| Based on our [Calculated percentage](#calculated-percentage)|
+|print time left| Total predicted length left for the print| Based on our [Calculated percentage](#calculated-percentage)|
+|print ETA| Estimated time at which the print will be finished| Based on our [Calculated percentage](#calculated-percentage)|
+|print duration| Print duration from start to now|From Moonraker API (print_stats, print_duration)|
+|Filament Used| Filament Used since the start of current print|From Moonraker API (print_stats, filament_used)|
+|progress| Percent of the current GCode file printed|From Moonraker API (display_status, filament_used)|
+|Fan Speed| Percent of fan speed|From Moonraker API (fan, speed)|
 
-### Calculated percentage 
+## Optional sensor
+
+* For every optional fan object available in ["heater_fan", "controller_fan"] we will create a sensor showing fan speed.
+* For every optional temperature object available in ["temperature_sensor", "temperature_fan", "bme280", "htu21d", "lm75"] we will create a sensor showing sensor temperature.
+
+# Calculated Percentage 
 
 We have our own calculation of % of completeness (to mimic Mainsail UI). We assume the current job % completion rate is the midpoint between the % completed from the gcode file and the % of filament used (based on total filament prediction for the print)
 
-## Camera
+# Camera
 
-## Button
+* Livestream of any camera configured in crownest.
+  * Current issue: Not supporting `FLSUN` or `Creality SonicPad`
+* Thumbnail of the current print. (Your slicer need to generate the thumbnail image)
+
+# Button
+
+* Button for emergency stop 
+* Button for each macro
+  * Current limitation, we cannot change any parameter for those macros. 
