@@ -1,4 +1,3 @@
-# Support
 
 Couple of specific item to help us assist you.
 
