@@ -1,8 +1,10 @@
-**Welcome to the DEV DOC for moonraker-home-assistant wiki!**
+# Dev Doc
+
+Welcome to the **DEV DOC** for moonraker-home-assistant wiki!
 
 This is mostly documentation for us as dev. For any user documentation, please refer to https://moonraker-home-assistant.readthedocs.io/en/latest/index.html
 
-## Create Release
+# Create Release
 
 1. Open branch and set the new version
   * `custom_components/moonraker/manifest.json` -> `"version": "0.3.1"`
@@ -13,7 +15,7 @@ This is mostly documentation for us as dev. For any user documentation, please r
 5. Title the release with same version number
 6. Add release notes
 
-## Generate doc locally 
+# Generate doc locally 
 
 1. In VS code
 1. Start web server (Launch `live preview: Start Server`) *You only need to do this once (every time you start VS code)*
