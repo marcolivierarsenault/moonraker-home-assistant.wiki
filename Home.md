@@ -21,3 +21,8 @@ This is mostly documentation for us as dev. For any user documentation, please r
 1. Start web server (Launch `live preview: Start Server`) *You only need to do this once (every time you start VS code)*
 1. Compile doc (`task/Generate Documentation`) *Re-run this command every time you modify the docs source code*
 1. Click link `http://127.0.0.1:3000/docs/_build/index.html` in the terminal
+
+# [module 'urllib3.util' has no attribute 'PROTOCOL_TLS'](https://github.com/home-assistant/core/issues/95192#top)
+
+If you get this error `[module 'urllib3.util' has no attribute 'PROTOCOL_TLS'](https://github.com/home-assistant/core/issues/95192#top)` 
+simply manually update the urllib3 package `pip install --upgrade urllib3`
