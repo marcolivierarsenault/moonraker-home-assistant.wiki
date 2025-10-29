@@ -25,3 +25,7 @@ This is mostly documentation for us as dev. For any user documentation, please r
 
 If you get this error `[module 'urllib3.util' has no attribute 'PROTOCOL_TLS'](https://github.com/home-assistant/core/issues/95192#top)` 
 simply manually update the urllib3 package `pip install --upgrade urllib3`
+
+# Run a specific version 
+`COMMIT_SHA=615163bfc3872b9bbf41f1e5c49aa4be473ebd47 && rm -rf custom_components/moonraker/* custom_components/moonraker/.??* && curl -sL  https://github.com/marcolivierarsenault/moonraker-home-assistant/archive/$COMMIT_SHA.tar.gz | tar xz && cp -r moonraker-home-assistant-$COMMIT_SHA/custom_components/moonraker/* custom_components/moonraker/ && rm -rf moonraker-home-assistant-*
+`
